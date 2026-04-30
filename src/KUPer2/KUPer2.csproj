@@ -1,0 +1,48 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+
+    <!-- Version metadata -->
+    <AssemblyTitle>KUPer2 — Rejestr Utworów Autorskich</AssemblyTitle>
+    <Product>KUPer2</Product>
+    <Company>Internal</Company>
+    <Copyright>Copyright © 2026</Copyright>
+    <AssemblyVersion>2.0.0.0</AssemblyVersion>
+    <FileVersion>2.0.0.0</FileVersion>
+    <Version>2.0.0</Version>
+
+    <!-- Publish-time properties (SelfContained and RID passed via CLI during publish) -->
+    <PublishSingleFile>true</PublishSingleFile>
+    <PublishReadyToRun>true</PublishReadyToRun>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+  </PropertyGroup>
+
+  <!-- QuestPDF's .targets copies LatoFont/* to output via a None item.
+       We use system fonts (Arial) via UseEnvironmentFonts=true, so delete
+       the Lato folder after build and publish. -->
+  <Target Name="RemoveLatoFontFromOutput" AfterTargets="Build">
+    <RemoveDir Directories="$(OutputPath)LatoFont" />
+  </Target>
+  <Target Name="RemoveLatoFontFromPublish" AfterTargets="Publish">
+    <RemoveDir Directories="$(PublishDir)LatoFont" />
+  </Target>
+
+  <ItemGroup>
+    <AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleTo">
+      <_Parameter1>KUPer2.Tests</_Parameter1>
+    </AssemblyAttribute>
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="ClosedXML" Version="0.105.0" />
+    <PackageReference Include="QuestPDF" Version="2026.2.1" />
+    <PackageReference Include="Serilog" Version="4.3.1" />
+    <PackageReference Include="Serilog.Sinks.File" Version="7.0.0" />
+  </ItemGroup>
+
+</Project>

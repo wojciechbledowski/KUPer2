@@ -1,0 +1,19 @@
+# Build outputs
+bin/
+obj/
+
+# Publish output
+publish/
+
+# User-specific VS files
+*.user
+.vs/
+
+# Logs
+logs/
+*.log
+
+# NuGet
+*.nupkg
+
+.ai

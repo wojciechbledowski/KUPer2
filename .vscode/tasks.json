@@ -1,0 +1,89 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "build",
+      "type": "shell",
+      "command": "dotnet",
+      "args": ["build", "src/KUPer2/KUPer2.csproj", "--configuration", "Debug"],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "presentation": {
+        "reveal": "silent",
+        "panel": "shared"
+      },
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "test",
+      "type": "shell",
+      "command": "dotnet",
+      "args": [
+        "test",
+        "tests/KUPer2.Tests/KUPer2.Tests.csproj",
+        "--configuration",
+        "Debug"
+      ],
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      },
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "publish: single-file win-x64 (self-contained ~170 MB)",
+      "type": "shell",
+      "command": "dotnet",
+      "args": [
+        "publish",
+        "src/KUPer2/KUPer2.csproj",
+        "--configuration",
+        "Release",
+        "-r",
+        "win-x64",
+        "--self-contained",
+        "true",
+        "--output",
+        "publish"
+      ],
+      "group": "build",
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "clear": true
+      },
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "publish: framework-dependent win-x64 (~3 MB, needs .NET 10)",
+      "type": "shell",
+      "command": "dotnet",
+      "args": [
+        "publish",
+        "src/KUPer2/KUPer2.csproj",
+        "--configuration",
+        "Release",
+        "--runtime",
+        "win-x64",
+        "--no-self-contained",
+        "-p:PublishSingleFile=true",
+        "-p:IncludeNativeLibrariesForSelfExtract=true",
+        "--output",
+        "publish-fd"
+      ],
+      "group": "build",
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "clear": true
+      },
+      "problemMatcher": "$msCompile"
+    }
+  ]
+}
