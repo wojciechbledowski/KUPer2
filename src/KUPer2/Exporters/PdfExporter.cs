@@ -204,7 +204,7 @@ public static class PdfExporter
     {
         var today = signatureDate.ToString("dd.MM.yyyy");
 
-        c.PaddingTop(20).Column(col =>
+        c.PaddingTop(20).ShowEntire().Column(col =>
         {
             col.Item().Text(text =>
             {

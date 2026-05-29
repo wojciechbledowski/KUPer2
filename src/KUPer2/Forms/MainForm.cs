@@ -24,7 +24,9 @@ public partial class MainForm : Form
             CenterToScreen();
             if (splitMain.Width > splitMain.Panel1MinSize + splitMain.Panel2MinSize)
                 splitMain.SplitterDistance = 320;
+            SyncProgressBarColumn();
         };
+        splitMain.SplitterMoved += (_, _) => SyncProgressBarColumn();
     }
 
     // ── Config → UI ───────────────────────────────────────────────────────────
@@ -192,7 +194,7 @@ public partial class MainForm : Form
         try
         {
             PdfExporter.Export(dlg.FileName, BuildReportHeader(), _rows);
-            SetStatus($"PDF saved: {dlg.FileName}", 100);
+            SetStatus($"Zapisano PDF: {Path.GetFileName(dlg.FileName)}", 0);
             Log.Information("PDF exported by user to {Path}", dlg.FileName);
         }
         catch (Exception ex)
@@ -219,7 +221,7 @@ public partial class MainForm : Form
         try
         {
             ExcelExporter.Export(dlg.FileName, BuildReportHeader(), _rows);
-            SetStatus($"Excel saved: {dlg.FileName}", 100);
+            SetStatus($"Zapisano Excel: {Path.GetFileName(dlg.FileName)}", 0);
             Log.Information("Excel exported by user to {Path}", dlg.FileName);
         }
         catch (Exception ex)
@@ -260,6 +262,11 @@ public partial class MainForm : Form
             ? "report"
             : _config.EmployeeName.Replace(" ", "_");
         return $"rejestr_{name}_{year}_{month:D2}.{ext}";
+    }
+
+    private void SyncProgressBarColumn()
+    {
+        tlpBottom.ColumnStyles[0] = new ColumnStyle(SizeType.Absolute, splitMain.SplitterDistance + splitMain.SplitterWidth);
     }
 
     private void SetGenerating(bool isRunning)

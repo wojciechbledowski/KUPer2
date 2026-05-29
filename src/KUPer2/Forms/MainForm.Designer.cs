@@ -32,6 +32,7 @@ partial class MainForm
 
     // ── Bottom bar ────────────────────────────────────────────
     private Panel pnlBottom;
+    private TableLayoutPanel tlpBottom;
     private Button btnExportPdf;
     private Button btnExportExcel;
     private ProgressBar progressBar;
@@ -216,48 +217,65 @@ partial class MainForm
         btnExportPdf = new Button
         {
             Text = "Eksportuj PDF",
-            Width = 130, Height = 30,
+            Width = 120, Height = 28,
+            Margin = new Padding(4, 4, 2, 4),
             Enabled = false
         };
         btnExportExcel = new Button
         {
             Text = "Eksportuj Excel",
-            Width = 130, Height = 30,
+            Width = 120, Height = 28,
+            Margin = new Padding(2, 4, 4, 4),
             Enabled = false
         };
         btnExportPdf.Click   += btnExportPdf_Click;
         btnExportExcel.Click += btnExportExcel_Click;
 
+        // TLP respects Margin on Dock=Fill controls — use it to vertically centre the bar
         progressBar = new ProgressBar
         {
             Dock = DockStyle.Fill,
-            Minimum = 0, Maximum = 100, Value = 0,
-            Height = 18
+            Margin = new Padding(0, 6, 4, 6),
+            Minimum = 0, Maximum = 100, Value = 0
         };
         lblStatus = new Label
         {
             Text = "Gotowy.",
             Dock = DockStyle.Fill,
-            TextAlign = ContentAlignment.MiddleLeft
+            TextAlign = ContentAlignment.MiddleLeft,
+            Padding = new Padding(4, 0, 0, 0)
         };
 
-        var tlpBottom = new TableLayoutPanel
+        // Sub-TLP holds the two buttons side-by-side, fills the left cell
+        var pnlBtns = new TableLayoutPanel
+        {
+            AutoSize = true,
+            AutoSizeMode = AutoSizeMode.GrowAndShrink,
+            ColumnCount = 2, RowCount = 1,
+            Padding = new Padding(0)
+        };
+        pnlBtns.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+        pnlBtns.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+        pnlBtns.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+        pnlBtns.Controls.Add(btnExportPdf,   0, 0);
+        pnlBtns.Controls.Add(btnExportExcel, 1, 0);
+
+        tlpBottom = new TableLayoutPanel
         {
             Dock = DockStyle.Fill,
-            ColumnCount = 4,
-            RowCount = 1,
-            Height = 36
+            ColumnCount = 2,
+            RowCount = 2
         };
-        tlpBottom.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize)); // PDF btn
-        tlpBottom.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize)); // Excel btn
-        tlpBottom.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F)); // progress
-        tlpBottom.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize)); // status
-        tlpBottom.Controls.Add(btnExportPdf,   0, 0);
-        tlpBottom.Controls.Add(btnExportExcel, 1, 0);
-        tlpBottom.Controls.Add(progressBar,       2, 0);
-        tlpBottom.Controls.Add(lblStatus,         3, 0);
+        tlpBottom.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 320F)); // left col = splitter
+        tlpBottom.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));  // progress
+        tlpBottom.RowStyles.Add(new RowStyle(SizeType.AutoSize));               // buttons + bar
+        tlpBottom.RowStyles.Add(new RowStyle(SizeType.AutoSize));              // status
+        tlpBottom.Controls.Add(pnlBtns,     0, 0);
+        tlpBottom.Controls.Add(progressBar, 1, 0);
+        tlpBottom.Controls.Add(lblStatus,   0, 1);
+        tlpBottom.SetColumnSpan(lblStatus, 2);
 
-        pnlBottom = new Panel { Dock = DockStyle.Bottom, Height = 40 };
+        pnlBottom = new Panel { Dock = DockStyle.Bottom, Height = 68 };
         pnlBottom.Controls.Add(tlpBottom);
 
         // ── Main SplitContainer ───────────────────────────────
