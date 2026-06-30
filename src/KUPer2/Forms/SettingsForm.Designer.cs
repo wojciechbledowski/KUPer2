@@ -17,6 +17,9 @@ partial class SettingsForm
     private TextBox txtPAT;
     private Label lblExcludedExtensions;
     private TextBox txtExcludedExtensions;
+    private Label lblFileNameTemplate;
+    private TextBox txtFileNameTemplate;
+    private ToolTip tipFileNameTemplate;
     private Label lblMapping;
     private DataGridView dgvMapping;
     private DataGridViewTextBoxColumn colExtension;
@@ -55,17 +58,26 @@ partial class SettingsForm
         lblExcludedExtensions = new Label { Text = "Wyklucz rozszerzenia (np. .zip;.png):", AutoSize = true, Anchor = AnchorStyles.Left };
         txtExcludedExtensions = new TextBox { Dock = DockStyle.Fill };
 
+        lblFileNameTemplate = new Label { Text = "Szablon nazwy pliku:", AutoSize = true, Anchor = AnchorStyles.Left };
+        txtFileNameTemplate = new TextBox { Dock = DockStyle.Fill };
+        tipFileNameTemplate = new ToolTip();
+        tipFileNameTemplate.SetToolTip(txtFileNameTemplate,
+            "Zmienne: {EmployeeName}, {FirstName}, {LastName}, {ManagerName}, {ManagerFirstName}, {ManagerLastName}, {Year}, {Month}\r\n" +
+            "{Month} jest zawsze dwucyfrowy (np. 02). Rozszerzenie (.pdf/.xlsx) jest dodawane automatycznie.\r\n" +
+            "Przykład: RaportKUP_{Year}-{Month}_{LastName}{FirstName}");
+
         // ── Fields table ──────────────────────────────────────
         tlpFields = new TableLayoutPanel
         {
             Dock = DockStyle.Fill,
             ColumnCount = 2,
-            RowCount = 5,
+            RowCount = 6,
             AutoSize = true,
             Padding = new Padding(0, 0, 0, 8)
         };
         tlpFields.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
         tlpFields.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+        tlpFields.RowStyles.Add(new RowStyle(SizeType.AutoSize));
         tlpFields.RowStyles.Add(new RowStyle(SizeType.AutoSize));
         tlpFields.RowStyles.Add(new RowStyle(SizeType.AutoSize));
         tlpFields.RowStyles.Add(new RowStyle(SizeType.AutoSize));
@@ -77,6 +89,7 @@ partial class SettingsForm
         tlpFields.Controls.Add(lblContractDate,       0, 2); tlpFields.Controls.Add(txtContractDate,       1, 2);
         tlpFields.Controls.Add(lblPAT,                0, 3); tlpFields.Controls.Add(txtPAT,                1, 3);
         tlpFields.Controls.Add(lblExcludedExtensions, 0, 4); tlpFields.Controls.Add(txtExcludedExtensions, 1, 4);
+        tlpFields.Controls.Add(lblFileNameTemplate,   0, 5); tlpFields.Controls.Add(txtFileNameTemplate,   1, 5);
 
         // ── Extension mapping grid ────────────────────────────
         lblMapping = new Label

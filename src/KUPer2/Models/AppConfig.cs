@@ -74,6 +74,38 @@ public class AppConfig
         [".adoc"]   = nameof(ActivityType.Documentation),
     };
 
+    // Output file name template
+    // Supported variables: {EmployeeName}, {ManagerName}, {Year}, {Month}
+    // {Month} is always zero-padded (e.g. 02). Extension is appended automatically.
+    public string FileNameTemplate { get; set; } = "rejestr_{EmployeeName}_{Year}_{Month}";
+
+    public static string ResolveFileNameTemplate(string template, string employeeName, string managerName, int year, int month)
+    {
+        var name      = string.IsNullOrWhiteSpace(employeeName) ? "report" : employeeName.Replace(" ", "_");
+        var mgr       = string.IsNullOrWhiteSpace(managerName)  ? ""       : managerName.Replace(" ", "_");
+        var (firstName, lastName)   = SplitName(employeeName);
+        var (mgrFirst, mgrLast)     = SplitName(managerName);
+        return template
+            .Replace("{EmployeeName}",    name,                StringComparison.OrdinalIgnoreCase)
+            .Replace("{FirstName}",       firstName,           StringComparison.OrdinalIgnoreCase)
+            .Replace("{LastName}",        lastName,            StringComparison.OrdinalIgnoreCase)
+            .Replace("{ManagerName}",     mgr,                 StringComparison.OrdinalIgnoreCase)
+            .Replace("{ManagerFirstName}", mgrFirst,           StringComparison.OrdinalIgnoreCase)
+            .Replace("{ManagerLastName}",  mgrLast,            StringComparison.OrdinalIgnoreCase)
+            .Replace("{Year}",            year.ToString(),      StringComparison.OrdinalIgnoreCase)
+            .Replace("{Month}",           month.ToString("D2"), StringComparison.OrdinalIgnoreCase);
+    }
+
+    // Splits "Firstname Lastname" → ("Firstname", "Lastname").
+    // If only one word, first name is that word and last name is empty.
+    private static (string First, string Last) SplitName(string fullName)
+    {
+        if (string.IsNullOrWhiteSpace(fullName)) return ("", "");
+        var idx = fullName.IndexOf(' ');
+        if (idx < 0) return (fullName, "");
+        return (fullName[..idx], fullName[(idx + 1)..]);
+    }
+
     // Last used date
     public int LastYear { get; set; } = DateTime.Today.Year;
     public int LastMonth { get; set; } = DateTime.Today.Month;

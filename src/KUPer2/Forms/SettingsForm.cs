@@ -23,6 +23,7 @@ public partial class SettingsForm : Form
         txtContractDate.Text  = _config.ContractDate;
         txtPAT.Text           = ConfigService.GetPat(_config) ?? string.Empty;
         txtExcludedExtensions.Text = string.Join(";", _config.ExcludedExtensions);
+        txtFileNameTemplate.Text   = _config.FileNameTemplate;
 
         RefreshMappingGrid();
     }
@@ -43,6 +44,9 @@ public partial class SettingsForm : Form
         _config.ExcludedExtensions = txtExcludedExtensions.Text
             .Split(';', StringSplitOptions.RemoveEmptyEntries)
             .Select(s => s.Trim()).Where(s => s.Length > 0).ToList();
+        _config.FileNameTemplate = string.IsNullOrWhiteSpace(txtFileNameTemplate.Text)
+            ? "rejestr_{EmployeeName}_{Year}_{Month}"
+            : txtFileNameTemplate.Text.Trim();
 
         // Rebuild extension mapping from grid
         _config.ExtensionMapping = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);

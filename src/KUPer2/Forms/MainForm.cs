@@ -256,12 +256,13 @@ public partial class MainForm : Form
 
     private string DefaultFileName(string ext)
     {
-        var year  = (int)nudYear.Value;
-        var month = (int)nudMonth.Value;
-        var name  = string.IsNullOrWhiteSpace(_config.EmployeeName)
-            ? "report"
-            : _config.EmployeeName.Replace(" ", "_");
-        return $"rejestr_{name}_{year}_{month:D2}.{ext}";
+        var template = string.IsNullOrWhiteSpace(_config.FileNameTemplate)
+            ? "rejestr_{EmployeeName}_{Year}_{Month}"
+            : _config.FileNameTemplate;
+        var baseName = AppConfig.ResolveFileNameTemplate(
+            template, _config.EmployeeName, _config.ManagerName,
+            (int)nudYear.Value, (int)nudMonth.Value);
+        return $"{baseName}.{ext}";
     }
 
     private void SyncProgressBarColumn()
